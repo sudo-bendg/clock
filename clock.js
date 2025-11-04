@@ -1,5 +1,5 @@
-const clockWidthPx = 400;
-const clockHeightPx = 400;
+const clockWidthPx = 700;
+const clockHeightPx = 700;
 
 const xMin = -50;
 const xMax = 50;
@@ -31,3 +31,41 @@ for (let y = yMin; y < yMax; y++) {
 
 const centerPixel = document.getElementById(`pixel-${0}-${0}`);
 centerPixel.style.backgroundColor = 'red';
+
+const drawPixel = (x, y, colour) => {
+    if (!colour) {
+        colour = 'black';
+    }
+    console.log(`pixel-${Math.round(x)}-${Math.round(y)}`)
+    const pixel = document.getElementById(`pixel-${Math.round(x)}-${Math.round(y)}`);
+    if (pixel) {
+        console.log(`Drawing pixel at ${x}, ${y} with colour ${colour}`);
+        pixel.style.backgroundColor = colour;
+    }
+}
+
+const drawLine = (a, b, colour) => {
+    function g(t) {
+        return {
+            x: a.x + (b.x - a.x) * t,
+            y: a.y + (b.y - a.y) * t
+        };
+    }
+    for (let t = 0; t <= 1; t += 0.01) {
+        console.log(g(t))
+        drawPixel(Math.round(g(t).x), Math.round(g(t).y), colour);
+    }
+}
+
+const drawCircle = (center, radius, colour) => {
+    console.log('Drawing circle');
+    for (let angle = 0; angle <= 2 * Math.PI; angle += 0.01) {
+        const x = center.x + radius * Math.cos(angle);
+        const y = center.y + radius * Math.sin(angle);
+        drawPixel(Math.round(x), Math.round(y), colour);
+    }
+}
+
+drawPixel(10, 10, 'green'); 
+drawLine({ x: 0, y: 0 }, { x: 30, y: 30 }, 'blue');
+drawCircle({ x: 0, y: 0 }, 40, 'purple');
