@@ -66,6 +66,43 @@ const drawCircle = (center, radius, colour) => {
     }
 }
 
-drawPixel(10, 10, 'green'); 
-drawLine({ x: 0, y: 0 }, { x: 30, y: 30 }, 'blue');
-drawCircle({ x: 0, y: 0 }, 40, 'purple');
+const getHours = () => {
+    const now = new Date();
+    return now.getHours() % 12;
+}
+
+const getHoursCoords = (hours) => {
+    const angle = (hours / 12) * 2 * Math.PI - Math.PI / 2;
+    const radius = 20;
+    return {
+        x: radius * Math.cos(angle),
+        y: radius * Math.sin(angle)
+    }
+}
+
+const getMins = () => {
+    const now = new Date();
+    return now.getMinutes();
+}
+
+const getMinsCoords = (mins) => {
+    const angle = (mins / 60) * 2 * Math.PI - Math.PI / 2;
+    const radius = 30;
+    return {
+        x: radius * Math.cos(angle),
+        y: radius * Math.sin(angle)
+    }
+}
+
+const drawClock = () => {
+    drawCircle({ x: 0, y: 0 }, 40, 'lightgrey');
+    const hours = getHours();
+    const hoursCoords = getHoursCoords(hours);
+    drawLine({ x: 0, y: 0 }, hoursCoords, 'black');
+
+    const mins = getMins();
+    const minsCoords = getMinsCoords(mins);
+    drawLine({ x: 0, y: 0 }, minsCoords, 'black');
+}
+
+drawClock();
