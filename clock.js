@@ -1,32 +1,33 @@
-const clockWidthPx = 600;
-const clockPixelsX = 11;
-const clockHeightPx = 600;
-const clockPixelsY = 11;
+const clockWidthPx = 400;
+const clockHeightPx = 400;
+
+const xMin = -50;
+const xMax = 50;
+const yMin = -50;
+const yMax = 50;
 
 const clockFace = document.getElementById('clockFace');
 
-clockFace.setAttribute('value', 'Goodbye, World!');
 clockFace.style.height = `${clockHeightPx}px`;
 clockFace.style.width = `${clockWidthPx}px`;
 
 // Create pixels
-for (let y = 0; y < clockPixelsY; y++) {
+for (let y = yMin; y < yMax; y++) {
     const row = document.createElement('div');
     row.classList.add('row');
     clockFace.appendChild(row);
-    for (let x = 0; x < clockPixelsX; x++) {
+    for (let x = xMin; x < xMax; x++) {
         const pixel = document.createElement('div');
         pixel.classList.add('pixel');
         pixel.id = `pixel-${x}-${y}`;
-        console.log(`pixel width: ${clockWidthPx / clockPixelsX}px`);
-        pixel.style.width = `${clockWidthPx / clockPixelsX}px`;
-        pixel.style.height = `${clockHeightPx / clockPixelsY}px`;
+        const pixelwidth = clockWidthPx / (Math.abs(xMin) + Math.abs(xMax));
+        const pixelheight = clockHeightPx / (Math.abs(yMin) + Math.abs(yMax));
+        console.log(`pixel width: ${Math.floor(clockWidthPx / (Math.abs(xMin)) + Math.abs(xMax) + 1)}px`);
+        pixel.style.width = `${pixelwidth}px`;
+        pixel.style.height = `${pixelheight}px`;
         row.appendChild(pixel);
     }
 }
 
-// Find centre pixel
-const centerX = Math.floor(clockPixelsX / 2);
-const centerY = Math.floor(clockPixelsY / 2);
-const centerPixel = document.getElementById(`pixel-${centerX}-${centerY}`);
+const centerPixel = document.getElementById(`pixel-${0}-${0}`);
 centerPixel.style.backgroundColor = 'red';
