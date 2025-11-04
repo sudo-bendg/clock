@@ -8,6 +8,9 @@ const yMax = 50;
 
 const clockFace = document.getElementById('clockFace');
 
+clockFace.style.display = 'flex';
+clockFace.style.flexDirection = 'column';
+
 clockFace.style.height = `${clockHeightPx}px`;
 clockFace.style.width = `${clockWidthPx}px`;
 
@@ -15,6 +18,8 @@ clockFace.style.width = `${clockWidthPx}px`;
 for (let y = yMin; y < yMax; y++) {
     const row = document.createElement('div');
     row.classList.add('row');
+    row.style.display = 'flex';
+    row.style.flexDirection = 'row';
     clockFace.appendChild(row);
     for (let x = xMin; x < xMax; x++) {
         const pixel = document.createElement('div');
